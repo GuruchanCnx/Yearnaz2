@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YearnaZ - Turn Lost Moments Into Found Connections</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    :root {
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --secondary: #f59e0b;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --light: #f8fafc;
+        --dark: #1e293b;
+        --gray: #64748b;
+        --border: #e2e8f0;
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.6;
+        color: var(--dark);
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* Header */
+    .header {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: var(--shadow);
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+    }
+
+    .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem;
+    }
+
+    .logo {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--primary);
+        text-decoration: none;
+    }
+
+    .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+        align-items: center;
+    }
+
+    .nav-link {
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 500;
+        transition: color 0.3s;
+    }
+
+    .nav-link:hover {
+        color: var(--primary);
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        background: var(--light);
+        padding: 0.5rem 1rem;
+        border-radius: 2rem;
+        border: 2px solid var(--border);
+    }
+
+    .trust-points {
+        background: var(--secondary);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 1rem;
+        font-weight: 600;
+        font-size: 0.875rem;
+    }
+
+    /* Main Content */
+    .main {
+        margin-top: 80px;
+        padding: 2rem 0;
+    }
+
+    .hero {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 2rem;
+        margin-bottom: 3rem;
+        color: white;
+    }
+
+    .hero h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero p {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+    }
+
+    .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 0.75rem;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-primary {
+        background: var(--primary);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .btn-secondary {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Dashboard Tabs */
+    .dashboard {
+        background: white;
+        border-radius: 1.5rem;
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+    }
+
+    .tabs {
+        display: flex;
+        background: var(--light);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .tab {
+        flex: 1;
+        padding: 1.5rem;
+        background: none;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .tab.active {
+        background: white;
+        color: var(--primary);
+        border-bottom: 3px solid var(--primary);
+    }
+
+    .tab:hover:not(.active) {
+        background: rgba(99, 102, 241, 0.1);
+    }
+
+    .tab-content {
+        display: none;
+        padding: 2rem;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
+
+    /* Forms */
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    label {
+        font-weight: 600;
+        color: var(--dark);
+    }
+
+    input, select, textarea {
+        padding: 0.75rem;
+        border: 2px solid var(--border);
+        border-radius: 0.5rem;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .file-upload {
+        border: 2px dashed var(--border);
+        border-radius: 0.5rem;
+        padding: 2rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        position: relative;
+    }
+
+    .file-upload:hover {
+        border-color: var(--primary);
+        background: rgba(99, 102, 241, 0.05);
+    }
+
+    .file-upload.drag-over {
+        border-color: var(--primary);
+        background: rgba(99, 102, 241, 0.1);
+    }
+
+    .camera-controls {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 1rem;
+    }
+
+    .camera-btn {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: background 0.3s;
+    }
+
+    .camera-btn:hover {
+        background: var(--primary-dark);
+    }
+
+    .camera-btn.secondary {
+        background: var(--gray);
+    }
+
+    .camera-btn.secondary:hover {
+        background: var(--dark);
+    }
+
+    .preview-container {
+        margin-top: 1rem;
+        text-align: center;
+    }
+
+    .preview-image {
+        max-width: 100%;
+        max-height: 200px;
+        border-radius: 0.5rem;
+        box-shadow: var(--shadow);
+    }
+
+    .remove-image {
+        background: var(--danger);
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 0.25rem;
+        cursor: pointer;
+        margin-top: 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    #camera-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 1003;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #camera-modal.show {
+        display: flex;
+    }
+
+    .camera-container {
+        background: white;
+        padding: 2rem;
+        border-radius: 1rem;
+        max-width: 90%;
+        max-height: 90%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #camera-video {
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        border-radius: 0.5rem;
+        background: #000;
+    }
+
+    .camera-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .capture-btn {
+        background: var(--danger);
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: background 0.3s;
+    }
+
+    .capture-btn:hover {
+        background: #dc2626;
+    }
+
+    /* Cards */
+    .items-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .item-card {
+        background: white;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s, box-shadow 0.3s;
+        border: 2px solid transparent;
+    }
+
+    .item-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .item-card.lost {
+        border-color: var(--danger);
+    }
+
+    .item-card.found {
+        border-color: var(--success);
+    }
+
+    .item-image {
+        width: 100%;
+        height: 200px;
+        background: var(--light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gray);
+        font-size: 3rem;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .item-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .item-image.emoji-placeholder {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        font-size: 4rem;
+    }
+
+    .item-content {
+        padding: 1.5rem;
+    }
+
+    .item-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .item-location {
+        color: var(--gray);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .item-description {
+        margin-bottom: 1rem;
+        line-height: 1.5;
+    }
+
+    .item-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+    }
+
+    .reward-badge {
+        background: var(--secondary);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .contact-btn {
+        background: var(--primary);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background 0.3s;
+    }
+
+    .contact-btn:hover {
+        background: var(--primary-dark);
+    }
+
+    /* Hero Wall */
+    .hero-stories {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .hero-story {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 1.5rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-story::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+    }
+
+    .hero-story-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 0.5rem 1rem;
+        border-radius: 2rem;
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+
+    .hero-quote {
+        font-style: italic;
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        line-height: 1.6;
+    }
+
+    .hero-author {
+        font-weight: 600;
+        opacity: 0.9;
+    }
+
+    /* Silver Heroes Section */
+    .silver-heroes {
+        background: linear-gradient(135deg, #a8a8a8 0%, #d3d3d3 100%);
+        color: white;
+        padding: 3rem 2rem;
+        border-radius: 1.5rem;
+        margin: 3rem 0;
+        text-align: center;
+    }
+
+    .silver-heroes h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .silver-heroes p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+    }
+
+    .silver-features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .silver-feature {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 1.5rem;
+        border-radius: 1rem;
+        backdrop-filter: blur(10px);
+    }
+
+    .silver-feature i {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .nav-menu {
+            display: none;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+        }
+        
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .cta-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .tabs {
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            flex: none;
+            min-width: 120px;
+        }
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .fade-in-up {
+        animation: fadeInUp 0.6s ease-out;
+    }
+
+    /* Toast notifications */
+    .toast {
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: var(--success);
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 0.5rem;
+        box-shadow: var(--shadow-lg);
+        z-index: 1001;
+        transform: translateX(400px);
+        transition: transform 0.3s;
+    }
+
+    .toast.show {
+        transform: translateX(0);
+    }
+
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1002;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal.show {
+        display: flex;
+    }
+
+    .modal-content {
+        background: white;
+        padding: 2rem;
+        border-radius: 1rem;
+        max-width: 500px;
+        width: 90%;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .close-modal {
+        float: right;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--gray);
+    }
+
+    .close-modal:hover {
+        color: var(--dark);
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="#" class="logo">YearnaZ</a>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link">Browse</a></li>
+                <li><a href="#" class="nav-link">Hero Wall</a></li>
+                <li><a href="#" class="nav-link">About</a></li>
+                <li><a href="#" class="nav-link">Help</a></li>
+            </ul>
+            <div class="user-info">
+                <span class="trust-points">1,250 TP</span>
+                <span>🏆 City Scout</span>
+                <span>Alex M.</span>
+            </div>
+        </nav>
+    </header>
+
+```
+<!-- Main Content -->
+<main class="main">
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero fade-in-up">
+            <h1>Turn Lost Moments Into Found Connections</h1>
+            <p>A global community where kindness meets rewards, and every lost item has a story worth sharing.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="openModal('post-modal')">
+                    <i data-lucide="plus-circle"></i>
+                    Post Lost/Found Item
+                </button>
+                <a href="#hero-wall" class="btn btn-secondary">
+                    <i data-lucide="award"></i>
+                    See Hero Stories
+                </a>
+            </div>
+        </section>
+
+        <!-- Dashboard -->
+        <section class="dashboard">
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('browse')">
+                    <i data-lucide="search"></i>
+                    Browse Items
+                </button>
+                <button class="tab" onclick="showTab('my-posts')">
+                    <i data-lucide="user"></i>
+                    My Posts
+                </button>
+                <button class="tab" onclick="showTab('hero-wall')">
+                    <i data-lucide="award"></i>
+                    Hero Wall
+                </button>
+                <button class="tab" onclick="showTab('rewards')">
+                    <i data-lucide="gift"></i>
+                    Rewards
+                </button>
+            </div>
+
+            <!-- Browse Items Tab -->
+            <div id="browse" class="tab-content active">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Search Items</label>
+                        <input type="text" placeholder="What are you looking for?" id="search-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" placeholder="City, neighborhood, or landmark" id="location-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="category-filter">
+                            <option value="">All Categories</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="jewelry">Jewelry</option>
+                            <option value="documents">Documents</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="keys">Keys</option>
+                            <option value="bags">Bags & Purses</option>
+                            <option value="pets">Pets</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select id="type-filter">
+                            <option value="">Lost & Found</option>
+                            <option value="lost">Lost Items</option>
+                            <option value="found">Found Items</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="items-grid" id="items-container">
+                    <!-- Items will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- My Posts Tab -->
+            <div id="my-posts" class="tab-content">
+                <div style="text-align: center; padding: 3rem;">
+                    <i data-lucide="inbox" style="font-size: 4rem; color: var(--gray); margin-bottom: 1rem;"></i>
+                    <h3>No posts yet</h3>
+                    <p style="color: var(--gray); margin-bottom: 2rem;">Start by posting a lost or found item to help your community!</p>
+                    <button class="btn btn-primary" onclick="openModal('post-modal')">
+                        <i data-lucide="plus-circle"></i>
+                        Create Your First Post
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hero Wall Tab -->
+            <div id="hero-wall" class="tab-content">
+                <h2 style="margin-bottom: 2rem; text-align: center;">🏆 Community Heroes</h2>
+                <div class="hero-stories" id="hero-stories-container">
+                    <!-- Hero stories will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Rewards Tab -->
+            <div id="rewards" class="tab-content">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h2>Your Trust Points: <span style="color: var(--secondary);">1,250 TP</span></h2>
+                    <p style="color: var(--gray);">Current Rank: 🏆 City Scout</p>
+                    <div style="background: var(--light); padding: 1rem; border-radius: 0.5rem; margin: 2rem 0;">
+                        <div style="background: var(--primary); height: 10px; border-radius: 5px; width: 65%;"></div>
+                        <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--gray);">650 TP to Full Circle Hero</p>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <div style="background: var(--light); padding: 1.5rem; border-radius: 1rem; text-align: center;">
+                        <i data-lucide="coffee" style="font-size: 2rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+                        <h4>Free Coffee</h4>
+                        <p style="color: var(--gray); margin: 0.5rem 0;">Local café discount</p>
+                        <span style="background: var(--secondary); color: white; padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.875rem;">500 TP</span>
+                    </div>
+                    <div style="background: var(--light); padding: 1.5rem; border-radius: 1rem; text-align: center;">
+                        <i data-lucide="ticket" style="font-size: 2rem; color: var(--success); margin-bottom: 1rem;"></i>
+                        <h4>Event Pass</h4>
+                        <p style="color: var(--gray); margin: 0.5rem 0;">Community events access</p>
+                        <span style="background: var(--success); color: white; padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.875rem;">1,000 TP</span>
+                    </div>
+                    <div style="background: var(--light); padding: 1.5rem; border-radius: 1rem; text-align: center;">
+                        <i data-lucide="crown" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <h4>VIP Upgrade</h4>
+                        <p style="color: var(--gray); margin: 0.5rem 0;">Priority visibility</p>
+                        <span style="background: var(--primary); color: white; padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.875rem;">2,000 TP</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Silver Heroes Section -->
+        <section class="silver-heroes">
+            <h2>🥈 Silver Heroes Club</h2>
+            <p>A special community for seniors, caregivers, and neighborhood champions</p>
+            <div class="silver-features">
+                <div class="silver-feature">
+                    <i data-lucide="type" style="display: block;"></i>
+                    <h4>Larger Text</h4>
+                    <p>Easy-to-read interface designed for comfort</p>
+                </div>
+                <div class="silver-feature">
+                    <i data-lucide="users" style="display: block;"></i>
+                    <h4>Community Focus</h4>
+                    <p>Neighborhood-based connections and support</p>
+                </div>
+                <div class="silver-feature">
+                    <i data-lucide="heart" style="display: block;"></i>
+                    <h4>Good Deeds</h4>
+                    <p>Participate in local acts of kindness</p>
+                </div>
+            </div>
+            <button class="btn btn-secondary" style="margin-top: 2rem;">
+                <i data-lucide="user-plus"></i>
+                Join Silver Heroes
+            </button>
+        </section>
+    </div>
+</main>
+
+<!-- Post Modal -->
+<div id="post-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('post-modal')">&times;</span>
+        <h2 style="margin-bottom: 2rem;">Post Lost or Found Item</h2>
+        
+        <form id="post-form">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Type</label>
+                    <select required>
+                        <option value="">Select type</option>
+                        <option value="lost">I lost something</option>
+                        <option value="found">I found something</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select required>
+                        <option value="">Select category</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="jewelry">Jewelry</option>
+                        <option value="documents">Documents</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="keys">Keys</option>
+                        <option value="bags">Bags & Purses</option>
+                        <option value="pets">Pets</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label>Item Name</label>
+                    <input type="text" placeholder="e.g., iPhone 13, Silver Wedding Ring" required>
+                </div>
+                <div class="form-group full-width">
+                    <label>Location</label>
+                    <input type="text" placeholder="Where was it lost/found?" required>
+                </div>
+                <div class="form-group full-width">
+                    <label>Description</label>
+                    <textarea placeholder="Provide details to help identify the item..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Reward (Optional)</label>
+                    <input type="text" placeholder="e.g., $50, Coffee, Thank you hug">
+                </div>
+                <div class="form-group">
+                    <label>Contact Method</label>
+                    <select required>
+                        <option value="">How should people contact you?</option>
+                        <option value="platform">Through YearnaZ platform</option>
+                        <option value="email">Email</option>
+                        <option value="phone">Phone</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label>Photo</label>
+                    <div class="file-upload" id="file-upload-area">
+                        <i data-lucide="camera" style="font-size: 2rem; color: var(--gray); margin-bottom: 0.5rem;"></i>
+                        <p>Click to upload or drag and drop</p>
+                        <div class="camera-controls">
+                            <button type="button" class="camera-btn" onclick="document.getElementById('photo-input').click()">
+                                <i data-lucide="upload"></i>
+                                Choose File
+                            </button>
+                            <button type="button" class="camera-btn" onclick="openCamera()">
+                                <i data-lucide="camera"></i>
+                                Take Photo
+                            </button>
+                        </div>
+                        <input type="file" id="photo-input" accept="image/*" style="display: none;">
+                    </div>
+                    <div id="image-preview" class="preview-container" style="display: none;">
+                        <img id="preview-img" class="preview-image" alt="Preview">
+                        <br>
+                        <button type="button" class="remove-image" onclick="removeImage()">
+                            <i data-lucide="x"></i>
+                            Remove Image
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button type="submit" class="btn btn-primary">
+                    <i data-lucide="send"></i>
+                    Post Item
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Camera Modal -->
+<div id="camera-modal" class="modal">
+    <div class="camera-container">
+        <h3 style="margin-bottom: 1rem;">Take a Photo</h3>
+        <video id="camera-video" autoplay playsinline></video>
+        <canvas id="camera-canvas" style="display: none;"></canvas>
+        <div class="camera-actions">
+            <button class="capture-btn" onclick="capturePhoto()">
+                <i data-lucide="camera"></i>
+                Capture
+            </button>
+            <button class="camera-btn secondary" onclick="closeCamera()">
+                <i data-lucide="x"></i>
+                Cancel
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast">
+    <span id="toast-message"></span>
+</div>
+
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Sample data
+    let items = [
+        {
+            id: 1,
+            type: 'lost',
+            title: 'iPhone 13 Pro',
+            category: 'electronics',
+            location: 'Central Park, NYC',
+            description: 'Black iPhone 13 Pro with cracked screen protector. Has a blue case with family photo.',
+            reward: '$100',
+            date: '2 hours ago',
+            author: 'Sarah K.',
+            image: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&h=300&fit=crop'
+        },
+        {
+            id: 2,
+            type: 'found',
+            title: 'Silver Wedding Ring',
+            category: 'jewelry',
+            location: 'Golden Gate Bridge',
+            description: 'Beautiful silver wedding band with engraving "Forever & Always - M&J 2018"',
+            reward: 'Grateful hug',
+            date: '5 hours ago',
+            author: 'Mike R.',
+            image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&h=300&fit=crop'
+        },
+        {
+            id: 3,
+            type: 'lost',
+            title: 'Brown Leather Wallet',
+            category: 'other',
+            location: 'Downtown Metro Station',
+            description: 'Brown leather wallet with driver license and credit cards. Family photo inside.',
+            reward: '$50',
+            date: '1 day ago',
+            author: 'David L.',
+            image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop'
+        },
+        {
+            id: 4,
+            type: 'found',
+            title: 'Blue Backpack',
+            category: 'bags',
+            location: 'University Campus',
+            description: 'Navy blue Jansport backpack with laptop and textbooks. Found near library.',
+            reward: 'Coffee',
+            date: '3 days ago',
+            author: 'Emma S.',
+            image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop'
+        },
+        {
+            id: 5,
+            type: 'lost',
+            title: 'House Keys',
+            category: 'keys',
+            location: 'Starbucks on Main St',
+            description: 'Set of house keys with red keychain that says "Home". Has 4 keys total.',
+            reward: '$25',
+            date: '1 week ago',
+            author: 'Tom H.',
+            image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=400&h=300&fit=crop'
+        },
+        {
+            id: 6,
+            type: 'found',
+            title: 'Black Sunglasses',
+            category: 'other',
+            location: 'Beach Boardwalk',
+            description: 'Designer black sunglasses, Ray-Ban style. Found on bench near ice cream stand.',
+            reward: 'Thank you note',
+            date: '2 days ago',
+            author: 'Carlos R.',
+            image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=300&fit=crop'
+        },
+        {
+            id: 7,
+            type: 'lost',
+            title: 'Red Bicycle',
+            category: 'other',
+            location: 'City Park',
+            description: 'Red mountain bike with white seat. Has a small scratch on the left handle.',
+            reward: '$75',
+            date: '4 days ago',
+            author: 'Jenny L.',
+            image: 'https://images.unsplash.com/photo-1544191696-15693072f5a7?w=400&h=300&fit=crop'
+        },
+        {
+            id: 8,
+            type: 'found',
+            title: 'Golden Retriever',
+            category: 'pets',
+            location: 'Oak Street',
+            description: 'Friendly golden retriever, wearing blue collar. Very well-behaved and seems lost.',
+            reward: 'Happy reunion',
+            date: '6 hours ago',
+            author: 'Patricia M.',
+            image: 'https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=300&fit=crop'
+        }
+    ];
+
+    let heroStories = [
+        {
+            id: 1,
+            badge: 'Full Circle Hero',
+            icon: '🏆',
+            quote: 'Found a wedding ring at the beach and returned it to a couple celebrating their 25th anniversary. The joy on their faces was priceless!',
+            author: 'Maria G.',
+            trustPoints: 2500
+        },
+        {
+            id: 2,
+            badge: 'City Scout',
+            icon: '🌟',
+            quote: 'Helped reunite a lost dog with its family. The kids were so happy to see their furry friend again!',
+            author: 'James W.',
+            trustPoints: 1800
+        },
+        {
+            id: 3,
+            badge: 'Rising Hero',
+            icon: '⭐',
+            quote: 'Someone left their laptop at the coffee shop. Managed to track them down through YearnaZ. They bought me lunch as a thank you!',
+            author: 'Lisa M.',
+            trustPoints: 750
+        }
+    ];
+
+    // Tab functionality
+    function showTab(tabName) {
+        // Remove active class from all tabs and contents
+        document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        
+        // Add active class to clicked tab and corresponding content
+        event.target.classList.add('active');
+        document.getElementById(tabName).classList.add('active');
+        
+        // Load content based on tab
+        if (tabName === 'browse') {
+            renderItems();
+        } else if (tabName === 'hero-wall') {
+            renderHeroStories();
+        }
+    }
+
+    // Render items
+    function renderItems(filteredItems = items) {
+        const container = document.getElementById('items-container');
+        container.innerHTML = '';
+        
+        filteredItems.forEach(item => {
+            const itemCard = document.createElement('div');
+            itemCard.className = `item-card ${item.type}`;
+            
+            // Check if image is a URL or emoji
+            const imageContent = item.image.startsWith('http') 
+                ? `<img src="${item.image}" alt="${item.title}" onerror="this.parentElement.innerHTML='<div class=\\'emoji-placeholder\\'>${getEmojiForCategory(item.category)}</div>'">` 
+                : `<div class="emoji-placeholder">${item.image}</div>`;
+            
+            itemCard.innerHTML = `
+                <div class="item-image">${imageContent}</div>
+                <div class="item-content">
+                    <h3 class="item-title">${item.title}</h3>
+                    <p class="item-location">
+                        <i data-lucide="map-pin"></i>
+                        ${item.location}
+                    </p>
+                    <p class="item-description">${item.description}</p>
+                    <div class="item-meta">
+                        <div>
+                            <span class="reward-badge">${item.reward}</span>
+                        </div>
+                        <a href="#" class="contact-btn" onclick="showToast('Contact request sent to ${item.author}!')">
+                            Contact ${item.author}
+                        </a>
+                    </div>
+                    <p style="color: var(--gray); font-size: 0.875rem; margin-top: 0.5rem;">${item.date}</p>
+                </div>
+            `;
+            container.appendChild(itemCard);
+        });
+        
+        // Re-initialize Lucide icons for new elements
+        lucide.createIcons();
+    }
+
+    // Get emoji for category fallback
+    function getEmojiForCategory(category) {
+        const emojis = {
+            'electronics': '📱',
+            'jewelry': '💍',
+            'documents': '📄',
+            'clothing': '👕',
+            'keys': '🔑',
+            'bags': '🎒',
+            'pets': '🐕',
+            'other': '❓'
+        };
+        return emojis[category] || '❓';
+    }
+
+    // Render hero stories
+    function renderHeroStories() {
+        const container = document.getElementById('hero-stories-container');
+        container.innerHTML = '';
+        
+        heroStories.forEach(story => {
+            const storyCard = document.createElement('div');
+            storyCard.className = 'hero-story';
+            storyCard.innerHTML = `
+                <div class="hero-story-content">
+                    <div class="hero-badge">
+                        ${story.icon} ${story.badge}
+                    </div>
+                    <p class="hero-quote">"${story.quote}"</p>
+                    <p class="hero-author">— ${story.author} (${story.trustPoints} TP)</p>
+                </div>
+            `;
+            container.appendChild(storyCard);
+        });
+    }
+
+    // Modal functionality
+    function openModal(modalId) {
+        document.getElementById(modalId).classList.add('show');
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('show');
+    }
+
+    // Toast notification
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        toastMessage.textContent = message;
+        toast.classList.add('show');
+        
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    // Search and filter functionality
+    function setupFilters() {
+        const searchInput = document.getElementById('search-input');
+        const locationInput = document.getElementById('location-input');
+        const categoryFilter = document.getElementById('category-filter');
+        const typeFilter = document.getElementById('type-filter');
+        
+        function filterItems() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const locationTerm = locationInput.value.toLowerCase();
+            const categoryValue = categoryFilter.value;
+            const typeValue = typeFilter.value;
+            
+            const filtered = items.filter(item => {
+                const matchesSearch = item.title.toLowerCase().includes(searchTerm) || 
+                                    item.description.toLowerCase().includes(searchTerm);
+                const matchesLocation = item.location.toLowerCase().includes(locationTerm);
+                const matchesCategory = !categoryValue || item.category === categoryValue;
+                const matchesType = !typeValue || item.type === typeValue;
+                
+                return matchesSearch && matchesLocation && matchesCategory && matchesType;
+            });
+            
+            renderItems(filtered);
+        }
+        
+        searchInput.addEventListener('input', filterItems);
+        locationInput.addEventListener('input', filterItems);
+        categoryFilter.addEventListener('change', filterItems);
+        typeFilter.addEventListener('change', filterItems);
+    }
+
+    // Form submission
+    function setupForm() {
+        const form = document.getElementById('post-form');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            showToast('Your item has been posted successfully! 🎉');
+            closeModal('post-modal');
+            form.reset();
+            
+            // Add some trust points for posting
+            setTimeout(() => {
+                showToast('You earned +50 Trust Points for helping the community! ⭐');
+            }, 2000);
+        });
+    }
+
+    // File upload functionality
+    function setupFileUpload() {
+        const fileUpload = document.getElementById('file-upload-area');
+        const fileInput = document.getElementById('photo-input');
+        
+        fileUpload.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUpload.classList.add('drag-over');
+        });
+        
+        fileUpload.addEventListener('dragleave', () => {
+            fileUpload.classList.remove('drag-over');
+        });
+        
+        fileUpload.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUpload.classList.remove('drag-over');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0 && files[0].type.startsWith('image/')) {
+                handleImageFile(files[0]);
+            }
+        });
+        
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleImageFile(e.target.files[0]);
+            }
+        });
+    }
+
+    // Handle image file
+    function handleImageFile(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            showImagePreview(e.target.result);
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Show image preview
+    function showImagePreview(imageSrc) {
+        const previewContainer = document.getElementById('image-preview');
+        const previewImg = document.getElementById('preview-img');
+        const fileUploadArea = document.getElementById('file-upload-area');
+        
+        previewImg.src = imageSrc;
+        previewContainer.style.display = 'block';
+        fileUploadArea.style.display = 'none';
+        
+        showToast('Photo uploaded successfully! 📸');
+        lucide.createIcons();
+    }
+
+    // Remove image
+    function removeImage() {
+        const previewContainer = document.getElementById('image-preview');
+        const fileUploadArea = document.getElementById('file-upload-area');
+        const fileInput = document.getElementById('photo-input');
+        
+        previewContainer.style.display = 'none';
+        fileUploadArea.style.display = 'block';
+        fileInput.value = '';
+        
+        lucide.createIcons();
+    }
+
+    // Camera functionality
+    let mediaStream = null;
+
+    function openCamera() {
+        const modal = document.getElementById('camera-modal');
+        const video = document.getElementById('camera-video');
+        
+        navigator.mediaDevices.getUserMedia({ 
+            video: { 
+                facingMode: 'environment' // Use back camera on mobile
+            } 
+        })
+        .then(stream => {
+            mediaStream = stream;
+            video.srcObject = stream;
+            modal.classList.add('show');
+            lucide.createIcons();
+        })
+        .catch(err => {
+            console.error('Error accessing camera:', err);
+            showToast('Camera access denied. Please check permissions.');
+        });
+    }
+
+    function closeCamera() {
+        const modal = document.getElementById('camera-modal');
+        const video = document.getElementById('camera-video');
+        
+        if (mediaStream) {
+            mediaStream.getTracks().forEach(track => track.stop());
+            mediaStream = null;
+        }
+        
+        video.srcObject = null;
+        modal.classList.remove('show');
+    }
+
+    function capturePhoto() {
+        const video = document.getElementById('camera-video');
+        const canvas = document.getElementById('camera-canvas');
+        const context = canvas.getContext('2d');
+        
+        // Set canvas size to match video
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        
+        // Draw video frame to canvas
+        context.drawImage(video, 0, 0);
+        
+        // Convert to data URL
+        const imageData = canvas.toDataURL('image/jpeg', 0.8);
+        
+        // Show preview
+        showImagePreview(imageData);
+        
+        // Close camera
+        closeCamera();
+    }
+
+    // Close modal when clicking outside
+    window.addEventListener('click', (e) => {
+        if (e.target.classList.contains('modal')) {
+            e.target.classList.remove('show');
+        }
+    });
+
+    // Initialize the application
+    document.addEventListener('DOMContentLoaded', function() {
+        renderItems();
+        setupFilters();
+        setupForm();
+        setupFileUpload();
+        
+        // Add some initial animations
+        setTimeout(() => {
+            document.querySelector('.hero').classList.add('fade-in-up');
+        }, 100);
+    });
+```
